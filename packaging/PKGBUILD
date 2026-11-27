@@ -1,0 +1,37 @@
+# Maintainer: Cristiano (Pixel3Design) <pixel3design@users.noreply.github.com>
+pkgname=mountain-pad
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Driver and macro pad app for the Mountain DisplayPad (icons, shortcuts, per-app profiles)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/pixel3design-hub/mountain-keypad-linux"
+license=('MIT')
+depends=('gcc-libs' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
+makedepends=('cargo' 'rust' 'git')
+install="$pkgname.install"
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$pkgname-$pkgver"
+    cargo build --release --locked
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    cargo test --release --locked
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+
+    install -Dm755 target/release/mountain-pad "$pkgdir/usr/bin/mountain-pad"
+    install -Dm644 resources/mountain-pad.desktop \
+        "$pkgdir/usr/share/applications/mountain-pad.desktop"
+    install -Dm644 resources/icons/mountain-pad.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/mountain-pad.svg"
+    install -Dm644 resources/99-mountain-pad.rules \
+        "$pkgdir/usr/lib/udev/rules.d/99-mountain-pad.rules"
+    install -Dm644 resources/kwin-agent.js "$pkgdir/usr/share/mountain-pad/kwin-agent.js"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mountain Pad
+GenericName=Macro keypad
+Comment=Macro keypad for the Mountain DisplayPad
+Exec=mountain-pad
+Icon=mountain-pad
+Terminal=false
+Categories=Utility;Settings;HardwareSettings;
+Keywords=macropad;streamdeck;displaypad;mountain;hid;
+StartupWMClass=mountain-pad

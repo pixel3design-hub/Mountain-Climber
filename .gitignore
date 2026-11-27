@@ -1,0 +1,8 @@
+/target
+*.deb
+*.rpm
+*.pkg.tar.zst
+packaging/src
+packaging/pkg
+__pycache__/
+.agents/

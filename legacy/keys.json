@@ -1,0 +1,11 @@
+{
+  "_comment": "M1..M12 -> shell command run on press. Wayland: wtype, X11: xdotool.",
+  "0": "wtype 'hello from M1'",
+  "1": "wtype -M ctrl -k c -m ctrl",
+  "2": "gtk-launch org.gnome.Terminal",
+  "3": "playerctl play-pause",
+  "4": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+  "5": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+  "6": "grim ~/Pictures/shot-$(date +%s).png",
+  "7": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+}

@@ -1,0 +1,109 @@
+name: packages
+
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: system libraries used by iced
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev
+      - run: cargo test --locked
+      - run: cargo clippy --all-targets --locked -- -D warnings
+
+  rpm-deb:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: system libraries used by iced
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev
+      - run: cargo install cargo-deb cargo-generate-rpm --locked
+      - run: cargo build --release --locked
+      - run: cargo deb --no-build
+      - run: cargo generate-rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm-deb
+          path: |
+            target/debian/*.deb
+            target/generate-rpm/*.rpm
+      - name: attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/debian/*.deb
+            target/generate-rpm/*.rpm
+
+  appimage:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: system libraries used by iced
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev
+      - run: cargo build --release --locked
+      - name: appimagetool
+        run: |
+          curl -sL -o appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          # No FUSE on runners.
+          ./appimagetool --appimage-extract >/dev/null
+      - name: build
+        run: APPIMAGETOOL="$PWD/squashfs-root/AppRun" ./packaging/build-appimage.sh
+      - name: it must start
+        run: APPIMAGE_EXTRACT_AND_RUN=1 ./target/Mountain-Keypad-Linux-x86_64.AppImage --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appimage
+          path: target/*.AppImage
+      - name: attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/*.AppImage
+
+  aur:
+    needs: test
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: |
+          pacman -Syu --noconfirm base-devel git rust cargo libxkbcommon wayland \
+            hicolor-icon-theme sudo
+      - uses: actions/checkout@v4
+      - name: build the AUR package
+        # The PKGBUILD downloads the tag from GitHub, so it needs a tag.
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          useradd -m builder
+          chown -R builder "$GITHUB_WORKSPACE"
+          su builder -c "cd '$GITHUB_WORKSPACE' && cp packaging/PKGBUILD packaging/mountain-pad.install . && \
+            makepkg -f --nocheck && makepkg --printsrcinfo > .SRCINFO"
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          name: aur
+          path: |
+            *.pkg.tar.zst
+            .SRCINFO

@@ -1,0 +1,5 @@
+#!/bin/sh
+# AppRun: everything is inside the AppImage, the desktop libraries come from the
+# system (libxkbcommon, wayland, the GPU driver).
+here=$(dirname "$(readlink -f "$0")")
+exec "$here/usr/bin/mountain-pad" "$@"

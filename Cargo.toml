@@ -6,7 +6,7 @@ rust-version = "1.85"
 description = "Linux app for the Mountain DisplayPad: icons, shortcuts, per-app scenes"
 authors = ["Cristiano <pixel3design>"]
 license = "MIT"
-repository = "https://github.com/pixel3design-hub/mountain-keypad-linux"
+repository = "https://github.com/pixel3design-hub/Mountain-Keypad-Linux"
 keywords = ["hid", "macropad", "streamdeck", "wayland", "kde"]
 categories = ["hardware-support", "gui"]
 

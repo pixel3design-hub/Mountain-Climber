@@ -230,7 +230,16 @@ pub fn update(state: &mut AppState, message: Message) -> Vec<Effect> {
             set_action(state, Action::Command { run });
             vec![Effect::Store]
         }
-        Message::SetApp(id) => match apps::find(&id) {
+        // Look in the list the picker showed first: that is what the user
+        // clicked, and it keeps the behaviour the same on machines whose
+        // .desktop files changed since the app started.
+        Message::SetApp(id) => match state
+            .apps
+            .iter()
+            .find(|app| app.id == id)
+            .cloned()
+            .or_else(|| apps::find(&id))
+        {
             Some(app) => {
                 set_action(state, Action::Command { run: app.exec });
                 state.notify(app.name);

@@ -64,7 +64,9 @@ jobs:
   rpm:
     needs: test
     runs-on: ubuntu-latest
-    container: fedora:latest
+    # Pinned: "fedora:latest" moves to a new release with a newer glibc, and the
+    # package then refuses to install on the Fedora people are actually running.
+    container: fedora:44
     steps:
       - name: build dependencies
         run: |

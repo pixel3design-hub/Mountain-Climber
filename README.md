@@ -33,7 +33,7 @@ hand or automatically when you change application.
 
 | Package | Command |
 |---|---|
-| Fedora, RHEL | `sudo dnf install ./mountain-climber-*.x86_64.rpm` |
+| Fedora 44+ | `sudo dnf install ./mountain-climber-*.x86_64.rpm` |
 | Debian, Ubuntu | `sudo apt install ./mountain-climber_*.deb` |
 | Arch | `yay -S mountain-climber` (PKGBUILD in `packaging/`) |
 | Any distro | `chmod +x Mountain-Climber-x86_64.AppImage && ./Mountain-Climber-x86_64.AppImage` |

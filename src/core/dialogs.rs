@@ -28,7 +28,7 @@ enum Tool {
     Zenity,
 }
 
-const TITLE: &str = "Mountain Pad";
+const TITLE: &str = "Mountain Climber";
 
 impl Tool {
     /// Tried in this order: the KDE native dialog first on Plasma.
@@ -169,7 +169,7 @@ mod tests {
             args(Tool::KDialog, Kind::Image, &dir()),
             vec![
                 "--title",
-                "Mountain Pad",
+                "Mountain Climber",
                 "--getopenfilename",
                 "/home/utente",
                 "*.png *.jpg *.jpeg *.gif *.webp",
@@ -191,7 +191,7 @@ mod tests {
             args(Tool::KDialog, Kind::Any, &dir()),
             vec![
                 "--title",
-                "Mountain Pad",
+                "Mountain Climber",
                 "--getopenfilename",
                 "/home/utente",
             ]
@@ -204,7 +204,7 @@ mod tests {
             args(Tool::Zenity, Kind::Image, &dir()),
             vec![
                 "--file-selection",
-                "--title=Mountain Pad",
+                "--title=Mountain Climber",
                 "--file-filter=Immagini | *.png *.jpg *.jpeg *.gif *.webp",
                 "--filename=/home/utente/",
             ]
@@ -216,7 +216,11 @@ mod tests {
         let root = PathBuf::from("/");
         assert_eq!(
             args(Tool::Zenity, Kind::Any, &root),
-            vec!["--file-selection", "--title=Mountain Pad", "--filename=/",]
+            vec![
+                "--file-selection",
+                "--title=Mountain Climber",
+                "--filename=/",
+            ]
         );
     }
 

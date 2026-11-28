@@ -86,8 +86,8 @@ advances.
 
 ## Assets
 
-- App icon: `resources/icons/mountain-pad.svg`.
-- Pad keys: images in `~/.config/mountain-pad/icons/`, resized to 102x102 and
+- App icon: `resources/icons/mountain-climber.png`.
+- Pad keys: images in `~/.config/mountain-climber/icons/`, resized to 102x102 and
   converted to the pad's BGR order by `src/core/render.rs`. Without an icon the
   pad shows a numbered, colour-coded tile, so a fresh profile is never blank.
 - Text on the pad is a 3x5 bitmap for the digits, drawn in `src/core/render.rs`:

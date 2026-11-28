@@ -9,8 +9,8 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-binary="$root/target/release/mountain-pad"
-out="$root/target/Mountain-Keypad-Linux-x86_64.AppImage"
+binary="$root/target/release/mountain-climber"
+out="$root/target/Mountain-Climber-x86_64.AppImage"
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -25,18 +25,18 @@ if [ ! -x "$binary" ]; then
     exit 1
 fi
 
-appdir="$root/target/appimage/MountainPad.AppDir"
+appdir="$root/target/appimage/MountainClimber.AppDir"
 rm -rf "$appdir"
 mkdir -p "$appdir/usr/bin" "$appdir/usr/share/applications" \
-         "$appdir/usr/share/icons/hicolor/scalable/apps" "$appdir/usr/lib/udev/rules.d"
+         "$appdir/usr/share/icons/hicolor/256x256/apps" "$appdir/usr/lib/udev/rules.d"
 
-install -m755 "$binary" "$appdir/usr/bin/mountain-pad"
-install -m644 "$root/resources/icons/mountain-pad.svg" "$appdir/mountain-pad.svg"
-install -m644 "$root/resources/icons/mountain-pad.svg" \
-    "$appdir/usr/share/icons/hicolor/scalable/apps/mountain-pad.svg"
-install -m644 "$root/resources/mountain-pad.desktop" "$appdir/mountain-pad.desktop"
-install -m644 "$root/resources/99-mountain-pad.rules" \
-    "$appdir/usr/lib/udev/rules.d/99-mountain-pad.rules"
+install -m755 "$binary" "$appdir/usr/bin/mountain-climber"
+install -m644 "$root/resources/icons/mountain-climber.png" "$appdir/mountain-climber.png"
+install -m644 "$root/resources/icons/mountain-climber.png" \
+    "$appdir/usr/share/icons/hicolor/256x256/apps/mountain-climber.png"
+install -m644 "$root/resources/mountain-climber.desktop" "$appdir/mountain-climber.desktop"
+install -m644 "$root/resources/99-mountain-climber.rules" \
+    "$appdir/usr/lib/udev/rules.d/99-mountain-climber.rules"
 install -m755 "$root/packaging/appimage/AppRun" "$appdir/AppRun"
 install -m755 "$root/packaging/appimage/install-udev.sh" "$appdir/install-udev.sh"
 

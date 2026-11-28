@@ -1,10 +1,10 @@
 # Maintainer: Cristiano (Pixel3Design) <pixel3design@users.noreply.github.com>
-pkgname=mountain-pad
+pkgname=mountain-climber
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Driver and macro pad app for the Mountain DisplayPad (icons, shortcuts, per-app profiles)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/pixel3design-hub/Mountain-Keypad-Linux"
+url="https://github.com/pixel3design-hub/Mountain-Climber"
 license=('MIT')
 depends=('gcc-libs' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
 makedepends=('cargo' 'rust' 'git')
@@ -25,13 +25,13 @@ check() {
 package() {
     cd "$pkgname-$pkgver"
 
-    install -Dm755 target/release/mountain-pad "$pkgdir/usr/bin/mountain-pad"
-    install -Dm644 resources/mountain-pad.desktop \
-        "$pkgdir/usr/share/applications/mountain-pad.desktop"
-    install -Dm644 resources/icons/mountain-pad.svg \
-        "$pkgdir/usr/share/icons/hicolor/scalable/apps/mountain-pad.svg"
-    install -Dm644 resources/99-mountain-pad.rules \
-        "$pkgdir/usr/lib/udev/rules.d/99-mountain-pad.rules"
-    install -Dm644 resources/kwin-agent.js "$pkgdir/usr/share/mountain-pad/kwin-agent.js"
+    install -Dm755 target/release/mountain-climber "$pkgdir/usr/bin/mountain-climber"
+    install -Dm644 resources/mountain-climber.desktop \
+        "$pkgdir/usr/share/applications/mountain-climber.desktop"
+    install -Dm644 resources/icons/mountain-climber.png \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/mountain-climber.png"
+    install -Dm644 resources/99-mountain-climber.rules \
+        "$pkgdir/usr/lib/udev/rules.d/99-mountain-climber.rules"
+    install -Dm644 resources/kwin-agent.js "$pkgdir/usr/share/mountain-climber/kwin-agent.js"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

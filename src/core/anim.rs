@@ -114,7 +114,7 @@ mod tests {
             .map(|d| d.as_nanos())
             .unwrap_or(0);
         std::env::temp_dir().join(format!(
-            "mountain-pad-anim-{}-{nanos}.{ext}",
+            "mountain-climber-anim-{}-{nanos}.{ext}",
             std::process::id()
         ))
     }

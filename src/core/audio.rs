@@ -445,10 +445,10 @@ Audio
 
     #[test]
     fn missing_file_is_reported_without_starting_a_player() {
-        let error = play("/nonexistent/mountain-pad-ping.wav", Some(50), None).unwrap_err();
+        let error = play("/nonexistent/mountain-climber-ping.wav", Some(50), None).unwrap_err();
         assert_eq!(
             error,
-            "file audio inesistente: /nonexistent/mountain-pad-ping.wav"
+            "file audio inesistente: /nonexistent/mountain-climber-ping.wav"
         );
     }
 }

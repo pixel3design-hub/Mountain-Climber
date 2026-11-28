@@ -497,7 +497,7 @@ fn on_app_focused(state: &mut AppState, class: Option<String>) -> Vec<Effect> {
 /// Each scene gets its own icon folder, so "icons per scene" is a folder, not a
 /// convention the user has to invent.
 fn trace() -> bool {
-    std::env::var_os("MOUNTAIN_PAD_TRACE").is_some()
+    std::env::var_os("MOUNTAIN_CLIMBER_TRACE").is_some()
 }
 
 fn ensure_scene_folder(profile: &str) {

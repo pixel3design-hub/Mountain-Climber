@@ -232,7 +232,7 @@ fn apply(app: &mut App, effects: Vec<Effect>) -> Task<Ui> {
                     Pick::Sound => dialogs::Kind::Audio,
                 };
                 std::thread::Builder::new()
-                    .name("mountain-pad-dialog".into())
+                    .name("mountain-climber-dialog".into())
                     .spawn(move || match dialogs::open_file(kind, None) {
                         Ok(Some(path)) => {
                             let _ = tx.send(Ui::Core(Message::FilePicked(
@@ -301,7 +301,7 @@ impl Actions {
     fn spawn(tx: Sender<Ui>) -> Self {
         let (queue, receiver) = mpsc::channel::<Action>();
         std::thread::Builder::new()
-            .name("mountain-pad-actions".into())
+            .name("mountain-climber-actions".into())
             .spawn(move || {
                 let mut injector = core::input::Injector::new();
                 let error = injector.last_error().map(str::to_string);
@@ -337,12 +337,12 @@ fn main() -> iced::Result {
     while index < args.len() {
         match args[index].as_str() {
             "--version" | "-V" => {
-                println!("mountain-pad {}", env!("CARGO_PKG_VERSION"));
+                println!("mountain-climber {}", env!("CARGO_PKG_VERSION"));
                 return Ok(());
             }
             "--help" | "-h" => {
                 println!(
-                    "mountain-pad {}\n\n  mountain-pad                 interfaccia grafica\n  mountain-pad --minimized     parte nell'area di notifica\n  mountain-pad --ui-preview    interfaccia con dati finti, senza pad\n  mountain-pad --ctl show      invia le icone del profilo attivo\n  mountain-pad --ctl keys      stampa i tasti premuti\n  mountain-pad --ctl brightness N\n  mountain-pad --ctl apps      applicazioni viste dal selettore\n  mountain-pad --ctl sinks     uscite audio viste dal selettore\n  mountain-pad --ctl config    profili e regole caricati dal file\n  mountain-pad --ctl reset     riavvia il pad via USB (niente cavo)\n  mountain-pad --ctl type TESTO   digita il testo nella finestra attiva\n  mountain-pad --check-kwin    diagnostica il riconoscimento app\n\nConfig: {}",
+                    "mountain-climber {}\n\n  mountain-climber                 interfaccia grafica\n  mountain-climber --minimized     parte nell'area di notifica\n  mountain-climber --ui-preview    interfaccia con dati finti, senza pad\n  mountain-climber --ctl show      invia le icone del profilo attivo\n  mountain-climber --ctl keys      stampa i tasti premuti\n  mountain-climber --ctl brightness N\n  mountain-climber --ctl apps      applicazioni viste dal selettore\n  mountain-climber --ctl sinks     uscite audio viste dal selettore\n  mountain-climber --ctl config    profili e regole caricati dal file\n  mountain-climber --ctl reset     riavvia il pad via USB (niente cavo)\n  mountain-climber --ctl type TESTO   digita il testo nella finestra attiva\n  mountain-climber --check-kwin    diagnostica il riconoscimento app\n\nConfig: {}",
                     env!("CARGO_PKG_VERSION"),
                     core::config::config_path().display()
                 );
@@ -381,7 +381,7 @@ fn main() -> iced::Result {
     let minimized = args.iter().any(|arg| arg == "--minimized");
 
     iced::application(move || App::new(options.clone()), update, view)
-        .title("Mountain Pad")
+        .title("Mountain Climber")
         .theme(app_theme)
         .subscription(subscription)
         .exit_on_close_request(false)
@@ -389,6 +389,7 @@ fn main() -> iced::Result {
             size: iced::Size::new(1180.0, 780.0),
             min_size: Some(iced::Size::new(980.0, 620.0)),
             visible: !minimized,
+            icon: window_icon(),
             ..window::Settings::default()
         })
         .run()
@@ -402,7 +403,11 @@ fn app_is_running() -> bool {
     };
     match DBusProxy::new(&connection) {
         Ok(bus) => bus
-            .name_has_owner("cc.pixel3.MountainPad".try_into().expect("valid bus name"))
+            .name_has_owner(
+                "cc.pixel3.MountainClimber"
+                    .try_into()
+                    .expect("valid bus name"),
+            )
             .unwrap_or(false),
         Err(_) => false,
     }
@@ -413,7 +418,7 @@ fn app_is_running() -> bool {
 fn reset_pad() -> Result<(), String> {
     if app_is_running() {
         return Err(
-            "Mountain Pad è aperta: usa il pulsante \"Riavvia pad\" nella finestra, \
+            "Mountain Climber è aperta: usa il pulsante \"Riavvia pad\" nella finestra, \
              così ricarica anche le icone"
                 .into(),
         );
@@ -531,6 +536,24 @@ fn ctl(command: &str, value: Option<&str>) -> Result<(), String> {
     Ok(())
 }
 
+/// The window/taskbar icon: the same PNG the packages install.
+fn window_icon() -> Option<window::Icon> {
+    const ICON: &[u8] = include_bytes!("../icon.png");
+    let image = image::load_from_memory(ICON).ok()?.to_rgba8();
+    let small = image::imageops::resize(&image, 256, 256, image::imageops::FilterType::Lanczos3);
+    window::icon::from_rgba(small.into_raw(), 256, 256).ok()
+}
+
 fn app_theme(_app: &App) -> iced::Theme {
     ui::theme::theme()
+}
+
+#[cfg(test)]
+mod icon_tests {
+    use super::*;
+
+    #[test]
+    fn the_window_icon_decodes() {
+        assert!(window_icon().is_some(), "icon.png must decode");
+    }
 }

@@ -178,7 +178,7 @@ pub fn tokens() -> Tokens {
 pub fn theme() -> iced::Theme {
     let tokens = tokens();
     iced::Theme::custom(
-        "mountain-pad",
+        "mountain-climber",
         iced::theme::Palette {
             background: tokens.bg,
             text: tokens.text,

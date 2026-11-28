@@ -1,4 +1,6 @@
-# Manuale di Mountain Pad
+# Manuale di Mountain Climber
+
+<img src="../icon.png" width="72" alt="icona di Mountain Climber">
 
 App per il **Mountain DisplayPad**: dodici tasti, ognuno con il suo schermo da
 102×102 pixel. Mountain ha chiuso e Base Camp esisteva solo per Windows; questa
@@ -38,12 +40,12 @@ Non serve Mountain Base Camp, non serve Windows, non serve wine.
 ### Pacchetto
 
 ```sh
-sudo apt install ./mountain-pad_0.1.0_amd64.deb     # Debian/Ubuntu
-sudo dnf install ./mountain-pad-0.1.0-1.x86_64.rpm  # Fedora
-yay -S mountain-pad                                 # Arch, quando pubblicato
+sudo apt install ./mountain-climber_0.1.0_amd64.deb     # Debian/Ubuntu
+sudo dnf install ./mountain-climber-0.1.0-1.x86_64.rpm  # Fedora
+yay -S mountain-climber                                 # Arch, quando pubblicato
 ```
 
-Il pacchetto installa anche `/usr/lib/udev/rules.d/99-mountain-pad.rules` e
+Il pacchetto installa anche `/usr/lib/udev/rules.d/99-mountain-climber.rules` e
 ricarica udev. **Stacca e riattacca il pad una volta**: i permessi sui nodi
 hidraw vengono applicati all'enumerazione.
 
@@ -51,8 +53,8 @@ hidraw vengono applicati all'enumerazione.
 
 ```sh
 cargo build --release
-sudo install -Dm755 target/release/mountain-pad /usr/local/bin/mountain-pad
-sudo install -Dm644 resources/99-mountain-pad.rules /etc/udev/rules.d/
+sudo install -Dm755 target/release/mountain-climber /usr/local/bin/mountain-climber
+sudo install -Dm644 resources/99-mountain-climber.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
@@ -70,7 +72,7 @@ Senza `/dev/uinput` il pad funziona lo stesso, ma ogni azione di tipo
 ## 3. Primo avvio
 
 ```sh
-mountain-pad
+mountain-climber
 ```
 
 La finestra si apre sulla scena **Desktop**, dodici tasti vuoti e numerati. Il
@@ -78,18 +80,18 @@ badge in alto dice `connesso` quando il pad risponde.
 
 - **Chiudere la finestra non chiude l'app**: va nell'area di notifica, i tasti
   continuano a funzionare. Per uscire davvero: `Esci` dal menu dell'icona.
-- `mountain-pad --minimized` parte già nell'area di notifica. È la modalità da
+- `mountain-climber --minimized` parte già nell'area di notifica. È la modalità da
   usare per l'avvio automatico:
 
   ```sh
-  # ~/.config/autostart/mountain-pad.desktop
+  # ~/.config/autostart/mountain-climber.desktop
   [Desktop Entry]
   Type=Application
-  Name=Mountain Pad
-  Exec=mountain-pad --minimized
+  Name=Mountain Climber
+  Exec=mountain-climber --minimized
   ```
 
-- `mountain-pad --ui-preview` apre la finestra con contenuti finti e nessun
+- `mountain-climber --ui-preview` apre la finestra con contenuti finti e nessun
   dispositivo collegato: serve a guardare l'interfaccia, o a lavorarci, senza il
   pad sulla scrivania.
 
@@ -98,7 +100,7 @@ padrone del dispositivo.
 
 ## 4. La finestra
 
-![La finestra di Mountain Pad](img/finestra.png)
+![La finestra di Mountain Climber](img/finestra.png)
 
 **Barra in alto**
 - `connesso` / `non collegato`: stato del pad. In caso di errore il testo dice
@@ -212,7 +214,7 @@ deforma: resta con due bande ai lati.
 
 ### Cartelle per scena
 
-`~/.config/mountain-pad/icons/` è la libreria condivisa, `icons/<scena>/` è la
+`~/.config/mountain-climber/icons/` è la libreria condivisa, `icons/<scena>/` è la
 libreria di una singola scena. Il menu `Tutte le scene` in alto a destra
 dell'editor filtra la griglia e decide **dove finiscono** i file importati:
 
@@ -248,7 +250,7 @@ Nella colonna sinistra, sotto `Auto per app`:
    associare: viene creata una regola `classe → scena attiva`. L'elenco è quello
    delle finestre aperte in questo momento, riportato da KWin, quindi puoi
    prendere anche un'app che non è in primo piano: l'unica finestra che non
-   puoi "catturare per sbaglio" è quella di Mountain Pad, perché viene
+   puoi "catturare per sbaglio" è quella di Mountain Climber, perché viene
    comunque mostrata per nome.
 3. Ripeti per le altre app, assegnando ogni volta la scena che vuoi. Se l'app
    non è aperta in questo momento, scrivi la classe a mano nel campo della
@@ -289,7 +291,7 @@ tre sia installato, e su una sessione PipeWire o PulseAudio lo è.
 
 ## 9. Il file di configurazione
 
-`~/.config/mountain-pad/config.toml`. L'app lo scrive da sola, ma si può
+`~/.config/mountain-climber/config.toml`. L'app lo scrive da sola, ma si può
 modificare a mano: viene riletto all'avvio. Se il file è rotto, viene copiato in
 `config.toml.bak` e l'app riparte coi valori predefiniti, dicendolo con un
 avviso.
@@ -349,18 +351,18 @@ quando viene riscritto dall'app.
 ## 10. Riga di comando
 
 ```sh
-mountain-pad                      # finestra
-mountain-pad --minimized          # parte nell'area di notifica
-mountain-pad --ui-preview         # interfaccia con dati finti, senza pad
-mountain-pad --ctl show           # ricarica le icone della scena attiva
-mountain-pad --ctl keys           # stampa i tasti premuti finché non annulli
-mountain-pad --ctl brightness 40  # luminosità
-mountain-pad --ctl apps           # applicazioni viste dal selettore
-mountain-pad --ctl sinks          # uscite audio viste dal selettore
-mountain-pad --ctl config         # profili e regole caricati, con avvisi
-mountain-pad --ctl reset          # riavvia il pad via USB, senza cavo
-mountain-pad --check-kwin         # prova il riconoscimento finestra e dice se fallisce
-mountain-pad --version
+mountain-climber                      # finestra
+mountain-climber --minimized          # parte nell'area di notifica
+mountain-climber --ui-preview         # interfaccia con dati finti, senza pad
+mountain-climber --ctl show           # ricarica le icone della scena attiva
+mountain-climber --ctl keys           # stampa i tasti premuti finché non annulli
+mountain-climber --ctl brightness 40  # luminosità
+mountain-climber --ctl apps           # applicazioni viste dal selettore
+mountain-climber --ctl sinks          # uscite audio viste dal selettore
+mountain-climber --ctl config         # profili e regole caricati, con avvisi
+mountain-climber --ctl reset          # riavvia il pad via USB, senza cavo
+mountain-climber --check-kwin         # prova il riconoscimento finestra e dice se fallisce
+mountain-climber --version
 ```
 
 `--ctl keys` e `--ctl show` hanno senso a finestra chiusa: il pad ha un solo
@@ -369,7 +371,7 @@ padrone.
 Per vedere cosa succede davvero sul filo:
 
 ```sh
-MOUNTAIN_PAD_TRACE=1 mountain-pad
+MOUNTAIN_CLIMBER_TRACE=1 mountain-climber
 ```
 
 Stampa una riga per ogni immagine inviata, con il tempo di trasferimento: è il
@@ -390,7 +392,7 @@ pad** accanto al badge, che compare ogni volta che lo stato non è `connesso`.
 Da terminale, con l'app chiusa:
 
 ```sh
-mountain-pad --ctl reset
+mountain-climber --ctl reset
 ```
 
 Con l'app aperta il comando si rifiuta di eseguire: un reset deciso da fuori
@@ -400,14 +402,14 @@ di essere stata scavalcata. Il pulsante, invece, passa dall'app e ricarica tutto
 Se il nodo non compare proprio, controlla che la regola udev sia installata:
 
 ```sh
-ls /usr/lib/udev/rules.d/99-mountain-pad.rules
+ls /usr/lib/udev/rules.d/99-mountain-climber.rules
 ls /sys/class/hidraw/
 ```
 
 **Le icone spariscono dagli schermi.**
 I display tengono le immagini in memoria, non su disco: ogni stacco, reset USB o
 `udevadm trigger` li svuota. L'app se ne accorge e le rimanda da sola appena il
-pad torna; se non succede, `mountain-pad --ctl show` forza il ricaricamento.
+pad torna; se non succede, `mountain-climber --ctl show` forza il ricaricamento.
 
 **Le scorciatoie non fanno niente.**
 Quasi sempre è `/dev/uinput`:
@@ -421,7 +423,7 @@ installato a mano serve `sudo udevadm control --reload-rules`. La finestra mostr
 un avviso in basso quando la tastiera virtuale non è disponibile.
 
 **Il cambio scena automatico non scatta.**
-`mountain-pad --check-kwin`: se risponde `agente caricato` il collegamento con
+`mountain-climber --check-kwin`: se risponde `agente caricato` il collegamento con
 KWin c'è, e allora il problema è la regola (classe sbagliata, oppure interruttore
 spento). Se risponde con un errore, il desktop non è KDE o KWin non ha accettato
 lo script: i profili restano manuali.
@@ -465,13 +467,13 @@ riepilogo completi sono nell'editor.
 
 | Percorso | Cosa |
 |---|---|
-| `~/.config/mountain-pad/config.toml` | configurazione, scene, regole |
-| `~/.config/mountain-pad/config.toml.bak` | copia dell'ultimo file illeggibile |
-| `~/.config/mountain-pad/icons/` | libreria icone condivisa |
-| `~/.config/mountain-pad/icons/<scena>/` | icone di una scena |
-| `/usr/lib/udev/rules.d/99-mountain-pad.rules` | permessi su pad e `/dev/uinput` |
-| `/usr/share/mountain-pad/kwin-agent.js` | script che KWin carica per riportare la finestra attiva |
-| `$XDG_RUNTIME_DIR/mountain-pad/` | copia dello script KWin in uso |
+| `~/.config/mountain-climber/config.toml` | configurazione, scene, regole |
+| `~/.config/mountain-climber/config.toml.bak` | copia dell'ultimo file illeggibile |
+| `~/.config/mountain-climber/icons/` | libreria icone condivisa |
+| `~/.config/mountain-climber/icons/<scena>/` | icone di una scena |
+| `/usr/lib/udev/rules.d/99-mountain-climber.rules` | permessi su pad e `/dev/uinput` |
+| `/usr/share/mountain-climber/kwin-agent.js` | script che KWin carica per riportare la finestra attiva |
+| `$XDG_RUNTIME_DIR/mountain-climber/` | copia dello script KWin in uso |
 
 Per chi mette mano al codice: `docs/design.md` spiega dove stanno i colori, i
 token di spaziatura e il confine tra interfaccia e logica; `README.md` ha la

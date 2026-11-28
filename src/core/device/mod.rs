@@ -111,7 +111,7 @@ impl Pad {
         let (requests, request_rx) = mpsc::channel();
         let (event_tx, events) = mpsc::channel();
         thread::Builder::new()
-            .name("mountain-pad-device".into())
+            .name("mountain-climber-device".into())
             .spawn(move || worker(request_rx, event_tx))
             .expect("spawn device thread");
         Self { requests, events }
@@ -316,7 +316,7 @@ impl Conn {
         // missing for the next N opens (`=2`) or forever (`=always`), and watch
         // the app reset the pad by itself. Debug builds only.
         #[cfg(debug_assertions)]
-        if std::env::var("MOUNTAIN_PAD_FAKE_NO_IF3").is_ok_and(|value| {
+        if std::env::var("MOUNTAIN_CLIMBER_FAKE_NO_IF3").is_ok_and(|value| {
             let done = FAKE_MISSING.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             match value.parse::<u32>() {
                 Ok(limit) => done < limit,
@@ -338,7 +338,7 @@ impl Conn {
         {
             let alive = Arc::clone(&alive);
             thread::Builder::new()
-                .name("mountain-pad-reader".into())
+                .name("mountain-climber-reader".into())
                 .spawn(move || {
                     let mut buf = [0u8; 64];
                     loop {
@@ -432,9 +432,9 @@ impl Conn {
 
     fn write_image(&mut self, key: u8, bgr: &[u8], events: &Sender<Event>) -> Result<(), String> {
         let started = Instant::now();
-        // MOUNTAIN_PAD_TRACE=1 makes every upload visible; the only way to see
+        // MOUNTAIN_CLIMBER_TRACE=1 makes every upload visible; the only way to see
         // the animation loop from outside.
-        let trace = std::env::var_os("MOUNTAIN_PAD_TRACE").is_some();
+        let trace = std::env::var_os("MOUNTAIN_CLIMBER_TRACE").is_some();
         self.writer
             .write_all(&p::image_command(key))
             .map_err(|e| format!("key {key} command: {e}"))?;
@@ -472,7 +472,7 @@ impl Conn {
         // echo also keeps it out of the next handshake, which would otherwise
         // read it as a stray reply.
         let echoed = self.wait_for(&[0x12, 0x03], Duration::from_millis(800), events);
-        if std::env::var_os("MOUNTAIN_PAD_TRACE").is_some() {
+        if std::env::var_os("MOUNTAIN_CLIMBER_TRACE").is_some() {
             eprintln!("brightness {percent}% echo={echoed}");
         }
         Ok(())

@@ -44,7 +44,7 @@ impl Injector {
 
         let built = VirtualDevice::builder()
             .and_then(|mut builder| {
-                builder = builder.name("mountain-pad virtual keyboard");
+                builder = builder.name("mountain-climber virtual keyboard");
                 builder.with_keys(&keys)
             })
             .and_then(|builder| builder.build());

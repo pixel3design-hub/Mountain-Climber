@@ -38,7 +38,7 @@ impl ActiveWindow {
 pub fn spawn() -> ActiveWindow {
     let (tx, events) = mpsc::channel();
     thread::Builder::new()
-        .name("mountain-pad-window".into())
+        .name("mountain-climber-window".into())
         .spawn(move || run(tx))
         .ok();
     ActiveWindow { events }
@@ -48,7 +48,7 @@ struct Agent {
     tx: Sender<Event>,
 }
 
-#[zbus::interface(name = "cc.pixel3.MountainPad.Agent")]
+#[zbus::interface(name = "cc.pixel3.MountainClimber.Agent")]
 impl Agent {
     fn active_window(&self, class: String, _caption: String) {
         let class = class.trim().to_string();
@@ -131,7 +131,7 @@ pub fn diagnose() -> Result<(), String> {
 fn serve_kwin(tx: &Sender<Event>) -> Result<zbus::blocking::Connection, String> {
     let connection = zbus::blocking::connection::Builder::session()
         .map_err(text)?
-        .name("cc.pixel3.MountainPad")
+        .name("cc.pixel3.MountainClimber")
         .map_err(text)?
         .serve_at("/Agent", Agent { tx: tx.clone() })
         .map_err(text)?
@@ -142,7 +142,7 @@ fn serve_kwin(tx: &Sender<Event>) -> Result<zbus::blocking::Connection, String> 
     std::fs::write(&script, include_str!("../../resources/kwin-agent.js"))
         .map_err(|e| format!("{}: {e}", script.display()))?;
 
-    const SCRIPT_NAME: &str = "mountain-pad-agent";
+    const SCRIPT_NAME: &str = "mountain-climber-agent";
     let proxy = zbus::blocking::Proxy::new(
         &connection,
         "org.kde.KWin",
@@ -179,7 +179,7 @@ fn runtime_dir() -> PathBuf {
     let base = std::env::var("XDG_RUNTIME_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|_| std::env::temp_dir());
-    let dir = base.join("mountain-pad");
+    let dir = base.join("mountain-climber");
     let _ = std::fs::create_dir_all(&dir);
     dir
 }
@@ -219,13 +219,13 @@ mod tests {
     #[test]
     fn window_list_is_parsed_and_deduplicated() {
         let list = "konsole\tmountain: MainThread\nfirefox\tMozilla Firefox\n\
-                    konsole\tseconda scheda\nmountain-pad\tMountain Pad\n\n";
+                    konsole\tseconda scheda\nmountain-climber\tMountain Climber\n\n";
         let windows = parse_windows(list);
         assert_eq!(windows.len(), 3);
         assert_eq!(windows[0].class, "firefox");
         assert_eq!(windows[1].class, "konsole");
         assert_eq!(windows[1].caption, "mountain: MainThread");
-        assert_eq!(windows[2].class, "mountain-pad");
+        assert_eq!(windows[2].class, "mountain-climber");
     }
 
     #[test]

@@ -60,7 +60,9 @@ fn header<'a>(tokens: Tokens, state: &'a AppState) -> Element<'a, Message> {
 
     container(
         row![
-            text("Mountain Pad").size(tokens.font_xl).color(tokens.text),
+            text("Mountain Climber")
+                .size(tokens.font_xl)
+                .color(tokens.text),
             container(text(status.0).size(tokens.font_sm).color(status.1))
                 .padding([2, 8])
                 .style(style::inset(tokens)),

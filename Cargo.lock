@@ -2138,7 +2138,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mountain-pad"
+name = "mountain-climber"
 version = "0.1.0"
 dependencies = [
  "dirs",

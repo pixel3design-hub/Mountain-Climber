@@ -1,4 +1,6 @@
-# Mountain Keypad Linux
+# Mountain Climber
+
+<img src="icon.png" width="96" alt="Mountain Climber icon">
 
 An app for the **Mountain DisplayPad**, the twelve-key pad with a 102x102 screen
 under each key (USB `3282:0009`). Mountain closed, Base Camp only ever ran on
@@ -31,12 +33,12 @@ hand or automatically when you change application.
 
 | Package | Command |
 |---|---|
-| Fedora, RHEL | `sudo dnf install ./mountain-pad-*.x86_64.rpm` |
-| Debian, Ubuntu | `sudo apt install ./mountain-pad_*.deb` |
-| Arch | `yay -S mountain-pad` (PKGBUILD in `packaging/`) |
-| Any distro | `chmod +x Mountain-Keypad-Linux-x86_64.AppImage && ./Mountain-Keypad-Linux-x86_64.AppImage` |
+| Fedora, RHEL | `sudo dnf install ./mountain-climber-*.x86_64.rpm` |
+| Debian, Ubuntu | `sudo apt install ./mountain-climber_*.deb` |
+| Arch | `yay -S mountain-climber` (PKGBUILD in `packaging/`) |
+| Any distro | `chmod +x Mountain-Climber-x86_64.AppImage && ./Mountain-Climber-x86_64.AppImage` |
 
-The rpm, deb and AUR packages install `/usr/lib/udev/rules.d/99-mountain-pad.rules`
+The rpm, deb and AUR packages install `/usr/lib/udev/rules.d/99-mountain-climber.rules`
 and reload udev. **Unplug and plug the pad back once** after installing, so the
 new permissions apply.
 
@@ -44,7 +46,7 @@ An AppImage cannot install udev rules, because that needs root and files outside
 the bundle. Run the helper inside it once:
 
 ```sh
-./Mountain-Keypad-Linux-x86_64.AppImage --appimage-extract
+./Mountain-Climber-x86_64.AppImage --appimage-extract
 sudo ./squashfs-root/install-udev.sh
 ```
 
@@ -56,20 +58,20 @@ rules file.
 ## First run
 
 ```sh
-mountain-pad              # window
-mountain-pad --minimized  # start in the tray, the mode to use at login
-mountain-pad --ui-preview # fake content and no hardware, for working on the UI
+mountain-climber              # window
+mountain-climber --minimized  # start in the tray, the mode to use at login
+mountain-climber --ui-preview # fake content and no hardware, for working on the UI
 ```
 
 Closing the window sends the app to the tray; the keys keep working. Quit from
 the tray menu. To start it at login, drop this in
-`~/.config/autostart/mountain-pad.desktop`:
+`~/.config/autostart/mountain-climber.desktop`:
 
 ```ini
 [Desktop Entry]
 Type=Application
-Name=Mountain Pad
-Exec=mountain-pad --minimized
+Name=Mountain Climber
+Exec=mountain-climber --minimized
 ```
 
 ## Using it
@@ -89,7 +91,7 @@ The action types:
 | Scena | Switches to another scene, icons included. |
 | Luminosità | Screen brightness on the five levels the firmware accepts: 0, 25, 50, 75, 100. |
 
-Icons live in `~/.config/mountain-pad/icons/`, with a subfolder per scene
+Icons live in `~/.config/mountain-climber/icons/`, with a subfolder per scene
 (`icons/dev/`). The scene dropdown in the editor filters the library and decides
 where imported files land.
 
@@ -108,16 +110,16 @@ desktops the picker stays empty and scenes are switched by hand.
 ## Command line
 
 ```sh
-mountain-pad --ctl show            # push the active scene's icons
-mountain-pad --ctl keys            # print key presses, useful while mapping
-mountain-pad --ctl brightness 50   # 0, 25, 50, 75 or 100
-mountain-pad --ctl apps            # what the application picker sees
-mountain-pad --ctl sinks           # what the audio picker sees
-mountain-pad --ctl config          # scenes and rules as loaded, with warnings
-mountain-pad --ctl reset           # software replug (only when the app is closed)
-mountain-pad --ctl type "prova"    # type into the focused window, a typing test
-mountain-pad --check-kwin          # try the KDE window bridge and report
-MOUNTAIN_PAD_TRACE=1 mountain-pad  # log every image upload and the pad's replies
+mountain-climber --ctl show            # push the active scene's icons
+mountain-climber --ctl keys            # print key presses, useful while mapping
+mountain-climber --ctl brightness 50   # 0, 25, 50, 75 or 100
+mountain-climber --ctl apps            # what the application picker sees
+mountain-climber --ctl sinks           # what the audio picker sees
+mountain-climber --ctl config          # scenes and rules as loaded, with warnings
+mountain-climber --ctl reset           # software replug (only when the app is closed)
+mountain-climber --ctl type "prova"    # type into the focused window, a typing test
+mountain-climber --check-kwin          # try the KDE window bridge and report
+MOUNTAIN_CLIMBER_TRACE=1 mountain-climber  # log every image upload and the pad's replies
 ```
 
 `--ctl show` and `--ctl keys` want the window closed: one process owns the pad.
@@ -132,13 +134,13 @@ attempts it says so, and the header button **Riavvia pad** forces one more try.
 
 **The icons vanish from the screens.** The pad keeps its framebuffers in RAM, so
 any reset or replug blanks them. The app re-uploads as soon as the pad answers;
-`mountain-pad --ctl show` forces it by hand.
+`mountain-climber --ctl show` forces it by hand.
 
 **Shortcuts do nothing.** Almost always `/dev/uinput`. Check that the rules file
 is installed and that the node is writable by your user; the app shows a warning
 at the bottom of the window when the virtual keyboard is unavailable.
 
-**Automatic scene switching does nothing.** Run `mountain-pad --check-kwin`. If
+**Automatic scene switching does nothing.** Run `mountain-climber --check-kwin`. If
 it reports the agent loaded, the bridge works and the problem is the rule or the
 toggle. Otherwise the desktop is not KDE, and scenes stay manual.
 
@@ -175,8 +177,8 @@ from the wrong offset types the wrong letters, which is worth remembering.
 ```sh
 cargo build --release
 cargo test
-sudo install -Dm755 target/release/mountain-pad /usr/local/bin/mountain-pad
-sudo install -Dm644 resources/99-mountain-pad.rules /etc/udev/rules.d/
+sudo install -Dm755 target/release/mountain-climber /usr/local/bin/mountain-climber
+sudo install -Dm644 resources/99-mountain-climber.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 

@@ -17,11 +17,11 @@ pub struct Tray {
 
 impl ksni::Tray for Tray {
     fn id(&self) -> String {
-        "mountain-pad".into()
+        "mountain-climber".into()
     }
 
     fn title(&self) -> String {
-        "Mountain Pad".into()
+        "Mountain Climber".into()
     }
 
     fn icon_name(&self) -> String {

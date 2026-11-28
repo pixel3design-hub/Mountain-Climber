@@ -9,9 +9,33 @@ use crate::core::action::Action;
 pub const NUM_KEYS: u8 = 12;
 
 pub fn config_dir() -> PathBuf {
-    dirs::config_dir()
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join("mountain-pad")
+    let base = dirs::config_dir().unwrap_or_else(|| PathBuf::from("."));
+    let dir = base.join("mountain-climber");
+    // The app used to be called Mountain Pad. Anyone who ran that version keeps
+    // their scenes and icons.
+    migrate_from(&base.join("mountain-pad"), &dir);
+    dir
+}
+
+fn migrate_from(old: &std::path::Path, new: &std::path::Path) {
+    if new.exists() || !old.is_dir() {
+        return;
+    }
+    let _ = copy_tree(old, new);
+}
+
+fn copy_tree(from: &std::path::Path, to: &std::path::Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for entry in std::fs::read_dir(from)?.flatten() {
+        let source = entry.path();
+        let target = to.join(entry.file_name());
+        if source.is_dir() {
+            copy_tree(&source, &target)?;
+        } else {
+            std::fs::copy(&source, &target)?;
+        }
+    }
+    Ok(())
 }
 
 pub fn config_path() -> PathBuf {

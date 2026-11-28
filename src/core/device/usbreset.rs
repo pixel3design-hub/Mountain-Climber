@@ -110,7 +110,7 @@ pub(crate) fn reset_node(pad: &PadUsb) -> Result<(), String> {
 fn open_error(pad: &PadUsb, err: std::io::Error) -> String {
     if err.kind() == std::io::ErrorKind::PermissionDenied {
         format!(
-            "permesso negato su {}: installa 99-mountain-pad.rules e riattiva udev, poi riprova",
+            "permesso negato su {}: installa 99-mountain-climber.rules e riattiva udev, poi riprova",
             pad.node.display()
         )
     } else {

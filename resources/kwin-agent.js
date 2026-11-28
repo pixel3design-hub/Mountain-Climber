@@ -1,9 +1,9 @@
-// Loaded by mountain-pad through org.kde.kwin.Scripting.loadScript().
+// Loaded by mountain-climber through org.kde.kwin.Scripting.loadScript().
 // KWin has no "focused window" or "window list" D-Bus getter, so we push both.
 function mountainPadReport(window) {
     var appClass = window ? String(window.resourceClass) : "";
     var caption = window ? String(window.caption) : "";
-    callDBus("cc.pixel3.MountainPad", "/Agent", "cc.pixel3.MountainPad.Agent",
+    callDBus("cc.pixel3.MountainClimber", "/Agent", "cc.pixel3.MountainClimber.Agent",
              "ActiveWindow", appClass, caption);
 }
 
@@ -24,7 +24,7 @@ function mountainPadWindows() {
         var caption = String(w.caption || "").replace(/[\t\r\n]+/g, " ");
         lines.push(appClass + "\t" + caption);
     }
-    callDBus("cc.pixel3.MountainPad", "/Agent", "cc.pixel3.MountainPad.Agent",
+    callDBus("cc.pixel3.MountainClimber", "/Agent", "cc.pixel3.MountainClimber.Agent",
              "Windows", lines.join("\n"));
 }
 

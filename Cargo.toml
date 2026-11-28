@@ -1,12 +1,12 @@
 [package]
-name = "mountain-pad"
+name = "mountain-climber"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
 description = "Linux app for the Mountain DisplayPad: icons, shortcuts, per-app scenes"
 authors = ["Cristiano <pixel3design>"]
 license = "MIT"
-repository = "https://github.com/pixel3design-hub/Mountain-Keypad-Linux"
+repository = "https://github.com/pixel3design-hub/Mountain-Climber"
 keywords = ["hid", "macropad", "streamdeck", "wayland", "kde"]
 categories = ["hardware-support", "gui"]
 
@@ -31,7 +31,7 @@ codegen-units = 1
 strip = true
 
 [package.metadata.deb]
-name = "mountain-pad"
+name = "mountain-climber"
 maintainer = "Cristiano <pixel3design>"
 copyright = "2026, Cristiano"
 license-file = ["LICENSE", "0"]
@@ -41,25 +41,25 @@ profile switching based on the active window on KDE Plasma."""
 section = "utils"
 priority = "optional"
 assets = [
-    ["target/release/mountain-pad", "usr/bin/", "755"],
-    ["resources/mountain-pad.desktop", "usr/share/applications/", "644"],
-    ["resources/icons/mountain-pad.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
-    ["resources/99-mountain-pad.rules", "usr/lib/udev/rules.d/", "644"],
-    ["resources/kwin-agent.js", "usr/share/mountain-pad/", "644"],
+    ["target/release/mountain-climber", "usr/bin/", "755"],
+    ["resources/mountain-climber.desktop", "usr/share/applications/", "644"],
+    ["resources/icons/mountain-climber.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+    ["resources/99-mountain-climber.rules", "usr/lib/udev/rules.d/", "644"],
+    ["resources/kwin-agent.js", "usr/share/mountain-climber/", "644"],
 ]
 maintainer-scripts = "packaging/debian"
 depends = "libxkbcommon0, libwayland-client0"
 
 [package.metadata.generate-rpm]
-name = "mountain-pad"
+name = "mountain-climber"
 summary = "Driver and macro pad app for the Mountain DisplayPad"
 license = "MIT"
 assets = [
-    { source = "target/release/mountain-pad", dest = "/usr/bin/mountain-pad", mode = "755" },
-    { source = "resources/mountain-pad.desktop", dest = "/usr/share/applications/mountain-pad.desktop", mode = "644" },
-    { source = "resources/icons/mountain-pad.svg", dest = "/usr/share/icons/hicolor/scalable/apps/mountain-pad.svg", mode = "644" },
-    { source = "resources/99-mountain-pad.rules", dest = "/usr/lib/udev/rules.d/99-mountain-pad.rules", mode = "644" },
-    { source = "resources/kwin-agent.js", dest = "/usr/share/mountain-pad/kwin-agent.js", mode = "644" },
+    { source = "target/release/mountain-climber", dest = "/usr/bin/mountain-climber", mode = "755" },
+    { source = "resources/mountain-climber.desktop", dest = "/usr/share/applications/mountain-climber.desktop", mode = "644" },
+    { source = "resources/icons/mountain-climber.png", dest = "/usr/share/icons/hicolor/256x256/apps/mountain-climber.png", mode = "644" },
+    { source = "resources/99-mountain-climber.rules", dest = "/usr/lib/udev/rules.d/99-mountain-climber.rules", mode = "644" },
+    { source = "resources/kwin-agent.js", dest = "/usr/share/mountain-climber/kwin-agent.js", mode = "644" },
 ]
 requires = { "libxkbcommon" = "", "wayland-libs-client" = "" }
 post_install_script = "packaging/rpm/post-install.sh"

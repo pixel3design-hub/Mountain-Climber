@@ -18,5 +18,5 @@ echo "== contents"
 dpkg -c target/debian/*.deb
 echo "== install test"
 dpkg -i target/debian/*.deb || apt-get -f install -y
-/usr/bin/mountain-pad --version
+/usr/bin/mountain-climber --version
 echo "DEB OK"

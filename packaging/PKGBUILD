@@ -9,21 +9,23 @@ license=('MIT')
 depends=('gcc-libs' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
 makedepends=('cargo' 'rust' 'git')
 install="$pkgname.install"
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+# GitHub unpacks the tag into "<repo>-<version>", capitals included.
+_repo="Mountain-Climber"
+source=("$_repo-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-    cd "$pkgname-$pkgver"
+    cd "$_repo-$pkgver"
     cargo build --release --locked
 }
 
 check() {
-    cd "$pkgname-$pkgver"
+    cd "$_repo-$pkgver"
     cargo test --release --locked
 }
 
 package() {
-    cd "$pkgname-$pkgver"
+    cd "$_repo-$pkgver"
 
     install -Dm755 target/release/mountain-climber "$pkgdir/usr/bin/mountain-climber"
     install -Dm644 resources/mountain-climber.desktop \

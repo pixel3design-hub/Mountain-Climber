@@ -1,6 +1,6 @@
 [package]
 name = "mountain-climber"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.85"
 description = "Linux app for the Mountain DisplayPad: icons, shortcuts, per-app scenes"
@@ -61,6 +61,8 @@ assets = [
     { source = "resources/99-mountain-climber.rules", dest = "/usr/lib/udev/rules.d/99-mountain-climber.rules", mode = "644" },
     { source = "resources/kwin-agent.js", dest = "/usr/share/mountain-climber/kwin-agent.js", mode = "644" },
 ]
-requires = { "libxkbcommon" = "", "wayland-libs-client" = "" }
+# Sonames: the same on every RPM distro. Package names are not (the old
+# "wayland-libs-client" here was the Arch name, and Fedora could not resolve it).
+requires = { "libxkbcommon.so.0()(64bit)" = "", "libwayland-client.so.0()(64bit)" = "" }
 post_install_script = "packaging/rpm/post-install.sh"
 pre_uninstall_script = "packaging/rpm/pre-uninstall.sh"

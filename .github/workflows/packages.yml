@@ -27,51 +27,91 @@ jobs:
       - run: cargo test --locked
       - run: cargo clippy --all-targets --locked -- -D warnings
 
-  rpm-deb:
+  deb:
     needs: test
     runs-on: ubuntu-latest
+    container: debian:bookworm
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: system libraries used by iced
+      - name: system dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libxkbcommon-dev libwayland-dev
-      - run: cargo install cargo-deb cargo-generate-rpm --locked
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential libc6-dev \
+            pkg-config dpkg-dev curl ca-certificates libxkbcommon-dev libwayland-dev
+      - name: rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+      - run: cargo install cargo-deb --locked
       - run: cargo build --release --locked
       - run: cargo deb --no-build
-      - run: cargo generate-rpm
+      - name: it must install and start
+        run: |
+          apt-get install -y ./target/debian/*.deb
+          mountain-climber --version
+          test -f /usr/lib/udev/rules.d/99-mountain-climber.rules
+          test -f /usr/share/applications/mountain-climber.desktop
       - uses: actions/upload-artifact@v4
         with:
-          name: rpm-deb
-          path: |
-            target/debian/*.deb
-            target/generate-rpm/*.rpm
+          name: deb
+          path: target/debian/*.deb
       - name: attach to the release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            target/debian/*.deb
-            target/generate-rpm/*.rpm
+          files: target/debian/*.deb
+
+  rpm:
+    needs: test
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: build dependencies
+        run: |
+          dnf -y install cargo rust gcc pkgconf-pkg-config rpm-build \
+            libxkbcommon-devel wayland-devel
+      - uses: actions/checkout@v4
+      - run: cargo install cargo-generate-rpm --locked
+      - run: cargo build --release --locked
+      - run: cargo generate-rpm
+      - name: dependencies must resolve
+        run: rpm -qpR target/generate-rpm/*.rpm | grep -v -E 'libc\.so|libm\.so|libgcc|rpmlib|^/bin/sh|rtld'
+      - name: it must install and start
+        run: |
+          dnf -y install target/generate-rpm/*.rpm
+          mountain-climber --version
+          test -f /usr/lib/udev/rules.d/99-mountain-climber.rules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm
+          path: target/generate-rpm/*.rpm
+      - name: attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/generate-rpm/*.rpm
 
   appimage:
     needs: test
     runs-on: ubuntu-latest
+    container: debian:bookworm
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: system libraries used by iced
+      - name: system dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libxkbcommon-dev libwayland-dev
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential libc6-dev \
+            pkg-config curl ca-certificates file libxkbcommon-dev libwayland-dev
+      - name: rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
       - run: cargo build --release --locked
       - name: appimagetool
         run: |
           curl -sL -o appimagetool \
             https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool
-          # No FUSE on runners.
           ./appimagetool --appimage-extract >/dev/null
       - name: build
         run: APPIMAGETOOL="$PWD/squashfs-root/AppRun" ./packaging/build-appimage.sh
